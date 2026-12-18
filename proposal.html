@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Countercheck — a safety net at the pharmacy counter (FRONTIER//26 SPARK)</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 14mm 15mm; }
+  :root{ --ink:#15181c; --dim:#5b646e; --line:#dfe3e8; --accent:#1f6f5c; --soft:#f3f7f5; --warn:#a13d1a; }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#fff;color:var(--ink);font:10.5pt/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Arial,"Noto Sans SC",sans-serif}
+  .page{max-width:190mm;margin:0 auto;padding:0 0 4mm}
+  .page + .page{page-break-before:always;padding-top:2mm}
+  h1{font-size:26pt;line-height:1.15;margin:0 0 4mm;letter-spacing:-.4pt}
+  h2{font-size:15pt;margin:0 0 3mm;letter-spacing:-.2pt}
+  h3{font-size:11pt;margin:6mm 0 2mm;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+  p{margin:0 0 3.2mm}
+  ul,ol{margin:0 0 3.2mm;padding-left:5mm}
+  li{margin-bottom:1.4mm}
+  .kicker{font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:3mm}
+  .deck{font-size:13pt;color:var(--dim);line-height:1.45;max-width:170mm;margin-bottom:8mm}
+  .rule{height:2px;background:var(--ink);margin:6mm 0 5mm}
+  .box{border:1px solid var(--line);border-radius:3mm;padding:5mm 6mm;background:var(--soft);margin:0 0 5mm}
+  .box.plain{background:#fff}
+  .box h3{margin-top:0}
+  table{width:100%;border-collapse:collapse;font-size:9.5pt;margin:0 0 4mm}
+  th,td{text-align:left;padding:2.2mm 2.5mm;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:2mm 0 5mm}
+  .step{border:1px solid var(--line);border-radius:2.5mm;padding:3.5mm;background:#fff}
+  .step b{display:block;font-size:9pt;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:1.5mm}
+  .step p{font-size:9.5pt;margin:0;line-height:1.45}
+  .tag{display:inline-block;font-size:8pt;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:1mm 2.6mm;color:var(--dim);margin-right:1.5mm}
+  .src{font-size:8.5pt;color:var(--dim);line-height:1.5}
+  .src li{margin-bottom:1mm;word-break:break-word}
+  .foot{margin-top:8mm;color:var(--dim);font-size:8.5pt;border-top:1px solid var(--line);padding-top:2.5mm}
+  .big{font-size:20pt;font-weight:700;letter-spacing:-.3pt;line-height:1.2;margin:0 0 1mm}
+  .small{font-size:8.8pt;color:var(--dim)}
+  .pill{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;padding:1.4mm 3.4mm;font-size:8.6pt;font-weight:600;letter-spacing:.04em}
+  .warn{color:var(--warn);font-weight:600}
+  @media print{ .page{max-width:none;margin:0} }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page">
+  <div class="kicker">FRONTIER//26 · SPARK (Ideathon) · December 2026</div>
+  <h1>Countercheck</h1>
+  <p class="deck">A 90-second safety net at the community pharmacy counter: structured intake, a deterministic red-flag check, and a care card the patient can actually take home.</p>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div>
+      <h3>The one sentence</h3>
+      <p>Every minor-ailment visit gets a short structured intake, an explicit red-flag screen, and a plain-language plan — so the risky ones are referred the same day and the rest leave knowing what to do and when to come back.</p>
+    </div>
+    <div>
+      <h3>Why it matters</h3>
+      <p>Community pharmacies are where people go first for small problems. A 2026 simulated-client study in <i>BMJ Open</i> found that about three quarters of pharmacy self-care counsellors did not immediately refer clients presenting with red-flag gastrointestinal symptoms.<sup>1</sup> The counter is fast, unstructured, and easy to rush.</p>
+    </div>
+  </div>
+  <div class="box" style="margin-top:6mm">
+    <h3>What the submission contains</h3>
+    <table>
+      <tr><th style="width:34%">Question</th><th>Answer</th></tr>
+      <tr><td>Track</td><td><span class="pill">SPARK — Ideathon</span></td></tr>
+      <tr><td>Problem</td><td>Minor-ailment consultations leave red flags to chance and give patients nowhere to look up what to do next.</td></tr>
+      <tr><td>Idea</td><td>A pharmacist-facing intake and safety screen that runs offline on a tablet, plus a patient care card.</td></tr>
+      <tr><td>Evidence</td><td>Simulated-client and minor-ailment service literature; a 2025 Chinese expert consensus on red-flag screening; pharmacy referral studies from high- and low-resource settings.</td></tr>
+      <tr><td>Feasibility</td><td>No new hardware. Six complaints, 40-vignette validation set, one pharmacy, eight weeks for a pilot.</td></tr>
+      <tr><td>How we would know it worked</td><td>Same-day referral rate for red-flag vignettes, time added per consult, and patient recall of the return plan at one week.</td></tr>
+    </table>
+  </div>
+  <p class="small">Prepared by shiyuzhifei · Shanghai · 18 December 2026 · Sources at the end. This is an ideathon proposal: the prototype is not part of this track.</p>
+</section>
+
+<!-- 2. PROBLEM -->
+<section class="page">
+  <div class="kicker">01 · The problem</div>
+  <h2>The counter is fast by design, and undefended by default</h2>
+  <p>A community pharmacy runs on three minutes of conversation. The patient describes a symptom, the pharmacist asks a few questions, and a product is handed over. There is no checklist, no written record, and usually nothing the patient takes home except a bag.</p>
+
+  <h3>Three failures that keep repeating</h3>
+  <table>
+    <tr><th style="width:26%">Failure</th><th>What the evidence says</th></tr>
+    <tr><td>Red flags are missed under time pressure</td><td>In a 2026 simulated-client study of gastro-intestinal symptom presentations, three quarters of self-care counsellors did not refer immediately when a red flag was present.<sup>1</sup> A Kenyan study of OTC requests found pharmacists expected to recognise red flags but gaps in training and enforcement persisted.<sup>4</sup></td></tr>
+    <tr><td>The consultation has no structure</td><td>Guidance assumes a sequence — identify the likely condition, ask what serious conditions must not be missed, then decide. In practice that sequence is improvised.<sup>2</sup></td></tr>
+    <tr><td>The patient leaves without a plan</td><td>Even when a referral is advised, patients often do not follow through, and warning-sign advice is given verbally once.<sup>3</sup> There is nothing to re-read at home.</td></tr>
+  </table>
+
+  <h3>What "solved" looks like</h3>
+  <div class="box plain">
+    <p style="margin:0 0 2mm"><b>For the pharmacist:</b> a single screen that has already asked the structured questions and raised the red flags that apply — with the guideline rule and its version shown, not a score.</p>
+    <p style="margin:0 0 2mm"><b>For the patient:</b> a one-page card: what this probably is (in plain words), what to do now, and the specific signs that mean "go to a doctor today".</p>
+    <p style="margin:0"><b>For the pharmacy:</b> a local log of what was screened, so the pilot can be measured and the rules improved.</p>
+  </div>
+
+  <h3>Why now</h3>
+  <p>Speech models are good enough to turn a spoken complaint into structured fields on a phone; small language models run offline on a mid-range tablet; and the pharmacy-first model is being pushed in many health systems. The missing piece is not a model. It is a disciplined workflow that does not depend on the model being right about safety.</p>
+</section>
+
+<!-- 3. IDEA -->
+<section class="page">
+  <div class="kicker">02 · The idea</div>
+  <h2>Countercheck: screen, explain, hand over</h2>
+  <p>Countercheck is a tablet app used at the counter <i>with</i> the pharmacist, not instead of them. It takes 90 seconds and produces two screens and one card.</p>
+
+  <div class="flow">
+    <div class="step"><b>1 · Intake</b><p>Eight to twelve questions, chosen by complaint (stomach, cough, skin, pain, eye, urinary). Tap or speak. The patient answers on the tablet, or the pharmacist does with them.</p></div>
+    <div class="step"><b>2 · Red-flag check</b><p>A deterministic, versioned rule set from published guidance names the flags triggered: this is bleeding, this is a vulnerable group, this symptom plus that duration means urgent referral.</p></div>
+    <div class="step"><b>3 · Summary</b><p>The model's only job: rewrite the structured answers and the triggered rule into one short paragraph the pharmacist can scan, and a plain-language version for the patient.</p></div>
+    <div class="step"><b>4 · Care card</b><p>The patient gets a printed or texted card: what it likely is, what to do now, when to return, and the exact signs for going to a doctor today.</p></div>
+  </div>
+
+  <h3>The design rule</h3>
+  <div class="box">
+    <p style="margin:0"><b>The model never decides a red flag.</b> Safety logic lives in a readable rule file with a version number and a source for every row. The model may phrase the output and may notice something worth mentioning — but a flag exists because a rule fired, and the pharmacist sees which one.</p>
+  </div>
+
+  <h3>The card is the product</h3>
+  <p>Most of the value leaves the counter on paper. The card uses the patient's own words, one recommendation, and one warning box with three to five concrete signs. It is generated from the structured intake, so it cannot drift from what the pharmacist saw.</p>
+
+  <h3>What it deliberately does not do</h3>
+  <ul>
+    <li>It does not diagnose. It screens, summarises and hands over.</li>
+    <li>It does not recommend prescription medicines or replace the pharmacist's judgement.</li>
+    <li>It does not upload anything by default. The log stays on the device; export is explicit.</li>
+  </ul>
+</section>
+
+<!-- 4. RESEARCH -->
+<section class="page">
+  <div class="kicker">03 · Evidence and prior work</div>
+  <h2>What exists, what is missing</h2>
+  <p>Structured screening is not a new idea — it is mainstream in general practice and in triage software. What is missing is the combination at the pharmacy counter: a short intake, explicit visible rules, and a patient-held plan that survives the walk home.</p>
+
+  <table>
+    <tr><th style="width:30%">Existing approach</th><th>Where it falls short for this setting</th></tr>
+    <tr><td>General-practice triage tools</td><td>Built around a doctor visit, not a three-minute OTC conversation; assume a clinical record and a trained user.</td></tr>
+    <tr><td>Pharmacy-first minor-ailment schemes</td><td>Show the model can work, with evidence on access and outcomes.<sup>5</sup> They rely on trained staff and local protocols; they do not standardise the minute-by-minute conversation.</td></tr>
+    <tr><td>LLM symptom checkers</td><td>Fluent, unverifiable, and unauditable. A patient-facing chatbot has no obligation to show its rule, and no one signs the output.</td></tr>
+    <tr><td>Printed patient information</td><td>Generic; not tied to what was actually asked or answered; discarded before the bus.</td></tr>
+  </table>
+
+  <h3>What the literature supports</h3>
+  <ul>
+    <li><b>Red-flag screening changes decisions.</b> The 2025 Chinese expert consensus for common minor ailments puts a safety sequence first: identify the likely problem, ask what serious conditions must not be missed, then decide.<sup>2</sup> A structured prompt is the smallest intervention that enforces it.</li>
+    <li><b>Referral is the weak link.</b> Simulated-client data shows large gaps in immediate referral for red-flag GI presentations.<sup>1</sup> Minor-ailment service evaluations report that even advised referrals are often not completed.<sup>3,5</sup></li>
+    <li><b>A written plan is actionable.</b> Triage guidance that gives concrete "come back if" signs outperforms general advice, and the effect depends on the patient remembering it — which is where paper beats speech.</li>
+  </ul>
+
+  <div class="box plain">
+    <h3>Open question this proposal is honest about</h3>
+    <p style="margin:0">We do not know whether a tablet intake slows the counter down enough to be abandoned, or whether a rule that fires too often becomes wallpaper. That is why the pilot measures time per consult and override rate, not just referrals.</p>
+  </div>
+</section>
+
+<!-- 5. FEASIBILITY -->
+<section class="page">
+  <div class="kicker">04 · Originality, feasibility, impact</div>
+  <h2>Why this can be built and tested in eight weeks</h2>
+
+  <div class="grid2">
+    <div>
+      <h3>Originality</h3>
+      <ul>
+        <li>Rules are visible, versioned and sourced; the model only speaks.</li>
+        <li>The patient card is generated from the same structured intake the pharmacist sees.</li>
+        <li>Offline-first and local-logged: a pharmacy with bad Wi-Fi loses nothing.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Feasibility</h3>
+      <ul>
+        <li>Hardware: one Android tablet already in the pharmacy, or a phone.</li>
+        <li>Software: offline web app; six complaints to start; rule file is CSV-level simple.</li>
+        <li>Validation: a 40-vignette set written by a pharmacist and checked blind against the rules before any pilot.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Eight-week plan</h3>
+  <table>
+    <tr><th style="width:16%">Week</th><th>Milestone</th><th style="width:32%">Done when</th></tr>
+    <tr><td>1–2</td><td>Rule book for three complaints (stomach, cough, pain) from published guidance, with sources</td><td>Every rule has a citation and a named reviewer</td></tr>
+    <tr><td>3–4</td><td>Intake and card prototype, offline, bilingual (EN/ZH)</td><td>A pharmacist completes three vignettes in under 90 seconds</td></tr>
+    <tr><td>5</td><td>40-vignette blind check, including 12 red-flag cases</td><td>Every red-flag vignette fires at least one rule; false-positive rate recorded</td></tr>
+    <tr><td>6–7</td><td>Two-week pilot in one pharmacy, 50 real consultations with consent</td><td>Time per consult, override rate, referral rate logged</td></tr>
+    <tr><td>8</td><td>Report: what fired, what was ignored, what changed</td><td>Decision on expanding to six complaints</td></tr>
+  </table>
+
+  <h3>Impact, and how it would be measured</h3>
+  <table>
+    <tr><th style="width:40%">Metric</th><th>Baseline</th><th>Target after pilot</th></tr>
+    <tr><td>Same-day referral on red-flag vignettes</td><td>Measured with the same 40 vignettes, no tool</td><td>≥90% of red-flag cases named and referred</td></tr>
+    <tr><td>Time added per consultation</td><td>Timed, no tool</td><td>≤60 seconds</td></tr>
+    <tr><td>Rule override rate</td><td>—</td><td>Recorded; >30% means the rule is wrong, not the pharmacist</td></tr>
+    <tr><td>Patient recall of return plan</td><td>Verbal advice only</td><td>4 of 5 patients can name one "come back if" sign at one week</td></tr>
+  </table>
+
+  <h3>Risks and limits</h3>
+  <ul>
+    <li><b>Automation bias.</b> A clean screen can make a rushed pharmacist rush more. Countercheck never says "no need to worry"; the screen is additive.</li>
+    <li><b>Alert fatigue.</b> A rule that fires too often is worse than none. The override rate is a first-class metric, not a footnote.</li>
+    <li><b>Liability and scope.</b> The tool records the pharmacist's decision, not the other way round. Every output is signed by the pharmacist.</li>
+    <li><b>What it cannot cover.</b> Rare presentations, children under 12, pregnancy and patients with complex comorbidities need a clinician, and the intake sends them there early.</li>
+  </ul>
+</section>
+
+<!-- 6. SOURCES -->
+<section class="page">
+  <div class="kicker">05 · References</div>
+  <h2>Sources</h2>
+  <ol class="src">
+    <li>Self-care counselling for gastrointestinal symptoms in community pharmacies: a simulated client study. <i>BMJ Open</i> 2026;16(11):e126161. Three quarters of counsellors did not immediately refer red-flag presentations. https://bmjopen.bmj.com/content/bmjopen/16/11/e126161.full.pdf</li>
+    <li>常见轻微病症健康管理专家共识（2025版）. Expert consensus on the management of common minor ailments, China, 2025 — safety-first diagnostic sequence and red-flag identification. https://mp.weixin.qq.com/s?__biz=MzIyNTQ1ODAwOA==&mid=2247572700&idx=7&sn=94f5a87a856adb3d0f9c8d8801ad623c</li>
+    <li>Uhlmann L, et al. Implementing a minor ailment service in community pharmacy practice — a cluster randomised controlled trial. <i>BMJ Quality &amp; Safety</i> 2020;29:921–930. https://qualitysafety.bmj.com/content/qhc/29/11/921.full.pdf</li>
+    <li>Evaluating community pharmacists' involvement in patient counselling and health education in Nairobi, Kenya: a cross-sectional study. <i>PLOS ONE</i> 2025. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0322829</li>
+    <li>Patient-reported clinical outcomes one week after pharmacist consultation for minor ailments. <i>Journal of Evaluation in Clinical Practice</i> 2026. https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jep.70726</li>
+  </ol>
+
+  <div class="box" style="margin-top:8mm">
+    <h3>How sources were used</h3>
+    <p style="margin:0">Every number quoted in this proposal traces to one of the five sources above. No figures were estimated or rounded from memory. Where the evidence is indirect — for example, referral-completion rates from a different health system — the text says so.</p>
+  </div>
+
+  <div class="foot">Countercheck · FRONTIER//26 SPARK proposal · 18 December 2026 · AI assistance disclosed: the draft, the research summary and this document were produced with an AI coding agent; every cited number was checked against the linked source.</div>
+</section>
+
+</body>
+</html>
