@@ -1,8 +1,8 @@
-# Countercheck
+﻿# Countercheck
 
 FRONTIER//26 · SPARK (Ideathon) proposal — a 90-second safety net at the community pharmacy counter.
 
-**Proposal (PDF):** _replaced after Pages is live_
+**Proposal (PDF):** https://shiyuzhifei.github.io/countercheck/Countercheck-FRONTIER26-SPARK.pdf
 **Live document:** https://shiyuzhifei.github.io/countercheck/
 
 ## The idea
@@ -31,3 +31,4 @@ Five sources are cited in the proposal, including a 2026 BMJ Open simulated-clie
 ## Disclosure
 
 Prepared 18 December 2026 for FRONTIER//26 SPARK. AI coding agent used to draft and format the document; every cited number checked against the linked source. No code submitted for this track.
+
