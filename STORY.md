@@ -1,4 +1,4 @@
-## Track
+﻿## Track
 
 **SPARK — Ideathon.** A proposal, not a prototype.
 
@@ -76,5 +76,6 @@ This is an ideathon proposal prepared 18 December 2026 for FRONTIER//26. An AI c
 
 ## Files
 
-- Proposal PDF: [Countercheck — FRONTIER//26 SPARK](Countercheck-FRONTIER26-SPARK.pdf)
-- Source of the document: [proposal.html](proposal.html)
+- Proposal PDF: https://shiyuzhifei.github.io/countercheck/Countercheck-FRONTIER26-SPARK.pdf
+- Live document: https://shiyuzhifei.github.io/countercheck/
+
